@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forja Suprema — Idle Merge RPG</title>
+  <meta name="description" content="Funda itens, evolua sua forja e acumule riqueza infinita! Jogo idle/merge gratuito para Android." />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0a0a0f;
+      color: #f0f0f0;
+      min-height: 100vh;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1a0a2e 0%, #0d1b2a 50%, #1a0a0a 100%);
+      text-align: center;
+      padding: 80px 20px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(ellipse at center, rgba(255,140,0,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .logo-emoji {
+      font-size: 80px;
+      display: block;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 30px rgba(255,140,0,0.6));
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 30px rgba(255,140,0,0.6)); }
+      50% { transform: scale(1.05); filter: drop-shadow(0 0 50px rgba(255,140,0,0.9)); }
+    }
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #FFD700, #FF8C00, #FF4500);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+      letter-spacing: -1px;
+    }
+    .tagline {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: #aaa;
+      margin-bottom: 40px;
+    }
+    .tagline span { color: #FFD700; }
+    .cta-group {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #FF8C00, #FF4500);
+      color: white;
+      text-decoration: none;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      box-shadow: 0 4px 30px rgba(255,100,0,0.4);
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(255,100,0,0.6); }
+    .btn-secondary {
+      background: rgba(255,255,255,0.08);
+      color: #ddd;
+      text-decoration: none;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.15); }
+    .badge { font-size: 0.75rem; color: #888; margin-top: 10px; }
+
+    .features {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: border-color 0.2s;
+    }
+    .feature-card:hover { border-color: rgba(255,140,0,0.4); }
+    .feature-icon { font-size: 2.2rem; margin-bottom: 12px; display: block; }
+    .feature-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: #FFD700; }
+    .feature-card p { font-size: 0.9rem; color: #999; line-height: 1.5; }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 30px;
+      color: #fff;
+    }
+
+    .gameplay {
+      max-width: 700px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+      text-align: center;
+    }
+    .gameplay p { color: #bbb; line-height: 1.8; font-size: 1rem; }
+
+    footer {
+      background: #050508;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+    .footer-links a { color: #888; text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .footer-links a:hover { color: #FFD700; }
+    .footer-copy { color: #555; font-size: 0.8rem; }
+    .footer-copy span { color: #FF8C00; }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <span class="logo-emoji">⚒️</span>
+    <h1>Forja Suprema</h1>
+    <p class="tagline">Idle Merge RPG — <span>progressão infinita</span> na palma da mão</p>
+    <div class="cta-group">
+      <a href="https://play.google.com/store/apps/details?id=com.forjasuprema.app" class="btn-primary">
+        🎮 Baixar no Google Play
+      </a>
+      <a href="https://steelrabbitsoftware.github.io/forjasuprema-legal/PRIVACY_POLICY" class="btn-secondary">
+        Política de Privacidade
+      </a>
+    </div>
+    <p class="badge">🆓 Gratuito • 📱 Android • ⭐ Sem anúncios intrusivos</p>
+  </div>
+
+  <div class="features">
+    <div class="feature-card">
+      <span class="feature-icon">🔥</span>
+      <h3>Merge Infinito</h3>
+      <p>Funda itens iguais para criar tesouros cada vez mais poderosos. Mais de 50 tiers para descobrir — do humilde T1 ao lendário e além.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">💰</span>
+      <h3>Idle — Ganhe Dormindo</h3>
+      <p>Seus itens geram moedas automaticamente, mesmo com o jogo fechado. Abra e veja sua riqueza crescer!</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">⚡</span>
+      <h3>Eventos no Grid</h3>
+      <p>Células especiais aparecem na sua forja: Dourada (4× ouro), Mega Forja (10× ouro), Altar Sagrado e muito mais!</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">⚗️</span>
+      <h3>Buffs Temporários</h3>
+      <p>Compre melhorias poderosas por tempo limitado. Frenesi da Forja, Toque Dourado, Renda Titânica — use na hora certa!</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🏆</span>
+      <h3>24 Missões</h3>
+      <p>Seis faixas de dificuldade, do iniciante ao lendário. Cada missão concluída traz recompensas que impulsionam sua forja.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">✨</span>
+      <h3>Prestígio</h3>
+      <p>Recomece com bônus permanente e se torne mais poderoso a cada ciclo. A jornada nunca tem fim verdadeiro.</p>
+    </div>
+  </div>
+
+  <div class="gameplay">
+    <h2 class="section-title">Como jogar?</h2>
+    <p>
+      Toque em <strong>⚒️ FORJAR</strong> para criar um item na sua forja.<br />
+      Arraste dois itens <strong>iguais</strong> um sobre o outro para fundi-los.<br />
+      O novo item é mais poderoso e gera <strong>mais moedas por segundo</strong>.<br />
+      Use as moedas para comprar upgrades permanentes e buffs temporários.<br />
+      Alcance o <strong>Prestígio</strong> para recomeçar ainda mais forte. 🔥
+    </p>
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://steelrabbitsoftware.github.io/forjasuprema-legal/PRIVACY_POLICY">Política de Privacidade</a>
+      <a href="https://steelrabbitsoftware.github.io/forjasuprema-legal/TERMS_OF_USE">Termos de Uso</a>
+      <a href="mailto:contato@forjasuprema.com.br">Contato</a>
+    </div>
+    <p class="footer-copy">© 2026 <span>Steel Rabbit Software</span> — Forja Suprema. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
